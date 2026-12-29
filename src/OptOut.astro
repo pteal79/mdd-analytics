@@ -1,0 +1,41 @@
+---
+/**
+ * Opt-out control for a privacy page: says whether this browser is being
+ * counted and lets the visitor change it. The browser script shows the right
+ * message, so with the plugin switched off nothing appears.
+ *
+ *   import OptOut from "mdd-analytics/OptOut.astro";
+ *   <OptOut buttonClass="btn" />
+ *
+ * Unstyled: pass classes, or style .mdd-optout in the site's own CSS.
+ */
+interface Props {
+	class?: string;
+	buttonClass?: string;
+	counted?: string;
+	countedButton?: string;
+	optedOut?: string;
+	optedOutButton?: string;
+	signal?: string;
+}
+
+const {
+	class: className,
+	buttonClass,
+	counted = "This browser is being counted in our anonymous visitor statistics. We don't use cookies for this.",
+	countedButton = "Don't count this browser",
+	optedOut = "This browser is not being counted. We've saved one small setting in this browser to remember your choice.",
+	optedOutButton = "Count this browser again",
+	signal = "This browser is not being counted, because it asks websites not to track it.",
+} = Astro.props;
+---
+
+<div class:list={["mdd-optout", className]} data-mdd-optout hidden>
+	<div role="status">
+		<p data-mdd-when="counted" hidden>{counted}</p>
+		<p data-mdd-when="opted-out" hidden>{optedOut}</p>
+		<p data-mdd-when="signal" hidden>{signal}</p>
+	</div>
+	<button type="button" class={buttonClass} data-mdd-when="counted" hidden>{countedButton}</button>
+	<button type="button" class={buttonClass} data-mdd-when="opted-out" hidden>{optedOutButton}</button>
+</div>
